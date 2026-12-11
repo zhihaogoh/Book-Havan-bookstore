@@ -15,6 +15,9 @@ use Laravel\Sanctum\TransientToken;
 
 class userController extends Controller
 {
+    public function index()  {
+        return User::all();
+    }
 
     public function Register(StoreUserRequest $request)
     {

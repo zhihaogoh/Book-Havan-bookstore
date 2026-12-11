@@ -16,7 +16,13 @@ use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
-    public function index(Request $request)
+    public function all(){
+        $orders = Orders::with(['orderItems'])->get();
+        return response() ->json([
+            "orders" => OrderResource::collection($orders)
+        ],200);
+    }
+     public function index(Request $request)
     {
         $orders = Orders::with(['address', 'orderItems'])
             ->where('user_id', $request->user()->id)

@@ -49,11 +49,13 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/orders', [OrderController::class, 'store']);
 });
 
+Route::get('orderall', [OrderController::class,'all']);
 Route::post('author', [AuthorController::class, 'store']);
 Route::put('author/{id}', [AuthorController::class, 'update']);
 Route::delete('author/{id}', [AuthorController::class, 'destroy']);
 
-
+Route::get('users', [userController :: class,'index']);
+Route::get('addresses',[AddressController :: class, 'admin_index']);
 Route::get('categories', [CategoriesController::class, 'index']);
 Route::get('categories/{id}', [CategoriesController::class, 'show']);
 Route::post('categories', [CategoriesController::class, 'store']);
