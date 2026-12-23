@@ -8,6 +8,7 @@ use App\Http\Resources\AdminResources;
 use App\Models\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
@@ -37,13 +38,14 @@ class AdminController extends Controller
         ]);
 
 
-        if(!Auth::attempt($login)){
+        $admin = Admin::where('email', $login['email'])->first();
+
+        if (!$admin || !Hash::check($login['password'], $admin->password)) {
 
             return response()->json([
                 'message' => 'Invalid email or password',
             ], 401);
         }
-        $admin = Admin::where('email', $request->email)->firstOrFail();
 
         $token = $admin->createToken('auth_token')->plainTextToken;
 
@@ -52,7 +54,8 @@ class AdminController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'User logged in successfully',
+            'message' => 'Admin logged in successfully',
+            'admin' => new AdminResources($admin),
             'access_token' => $token,
             'token_type' => 'Bearer',
         ]);
@@ -60,7 +63,8 @@ class AdminController extends Controller
 
     public function getAdmin(Request $request)
     {
-        $admin = $request->admin();
+        $admin = $request->user();
+
 
         return response()->json([
             'admin' => new AdminResources($admin),
