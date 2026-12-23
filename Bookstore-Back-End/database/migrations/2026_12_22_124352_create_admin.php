@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->string('token')->nullable();
             $table->timestamp('email_verified_at')->nullable();
-            $table->integer('status')->default(0);
+            $table->boolean("status")->default(0);
             $table->rememberToken();
             $table->set('user_role',['admin','super_admin','stock'])->default('admin')->nullable();
             $table->string('phone_number')->nullable();

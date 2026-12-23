@@ -8,10 +8,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable
+class Admin extends Authenticatable
 {
 
     use HasApiTokens, HasFactory, Notifiable;
+
+    protected $table = 'admin';
 
     /**
      * The attributes that are mass assignable.
@@ -56,6 +58,6 @@ class User extends Authenticatable
 
     public function orders(){
 
-        return $this->hasMany(Orders::class, 'user_id');
+        return $this->hasMany(Orders::class, 'admin_id');
     }
 }

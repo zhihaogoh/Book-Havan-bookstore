@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CartController;
@@ -49,6 +50,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/orders', [OrderController::class, 'store']);
 });
 
+Route::post('admin',[AdminController::class,'Register']);
 Route::get('orderall', [OrderController::class,'all']);
 Route::post('author', [AuthorController::class, 'store']);
 Route::put('author/{id}', [AuthorController::class, 'update']);
