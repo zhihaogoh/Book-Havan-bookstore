@@ -9,6 +9,7 @@ use App\Models\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\TransientToken;
 
 class AdminController extends Controller
 {
@@ -96,28 +97,28 @@ class AdminController extends Controller
     // }
 
 
-    // public function Logout(Request $request)
-    // {
-    //     $user = $request->user();
-    //     $token = $user->currentAccessToken();
+    public function Logout(Request $request)
+    {
+        $admin = $request->user();
+        $token = $admin->currentAccessToken();
 
-    //     if ($token instanceof TransientToken) {
-    //         Auth::guard('web')->logout();
+        if ($token instanceof TransientToken) {
+            Auth::guard('web')->logout();
 
-    //         if ($request->hasSession()) {
-    //             $request->session()->invalidate();
-    //             $request->session()->regenerateToken();
-    //         }
-    //     } else {
-    //         $token?->delete();
-    //     }
+            if ($request->hasSession()) {
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+        } else {
+            $token?->delete();
+        }
 
-    //     $user->update([
-    //         'token' => null,
-    //     ]);
+        $admin->update([
+            'token' => null,
+        ]);
 
-    //     return response()->json([
-    //         'message' => 'User logged out successfully',
-    //     ]);
-    // }
+        return response()->json([
+            'message' => 'User logged out successfully',
+        ]);
+    }
 }

@@ -13,13 +13,20 @@ use App\Http\Controllers\WishlistController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-
+//free register for user
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 Route::post('/register', [userController::class, 'Register']);
 Route::post('/login', [userController::class, 'Login']);
 
+//public all display
+Route::get('books', [BookController::class, 'index']);
+Route::post('author', [AuthorController::class, 'store']);
+Route::get('books/{id}', [BookController::class, 'show']);
+Route::get('books/{book}/image', [ImageBookController::class, 'index']);
+
+//User site
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/user', [userController::class, 'getUser']);
     Route::post('/logout', [userController::class, 'Logout']);
@@ -50,14 +57,17 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/orders', [OrderController::class, 'store']);
 });
 
-Route::post('/admin',[AdminController::class,'Register']);
-Route::post('/admin_login',[AdminController::class, "Login"]);
+
+//Admin Site
+
+Route::post('/admin_login', [AdminController::class, "Login"]);
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+    Route::post('/admin', [AdminController::class, 'Register']);
     Route::get('/admin', [AdminController::class, 'getAdmin']);
     Route::get('/admins', [AdminController::class, 'index']);
+    Route::post('/admin_logout', [AdminController::class, "Logout"]);
 
     Route::get('orderall', [OrderController::class, 'all']);
-    Route::post('author', [AuthorController::class, 'store']);
     Route::put('author/{id}', [AuthorController::class, 'update']);
     Route::delete('author/{id}', [AuthorController::class, 'destroy']);
 
@@ -70,13 +80,9 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::delete('categories/{id}', [CategoriesController::class, 'destroy']);
 
     Route::get('books/search', [BookController::class, 'search']);
-    Route::get('books', [BookController::class, 'index']);
-    Route::get('books/{id}', [BookController::class, 'show']);
     Route::post('books', [BookController::class, 'store']);
     Route::put('books/{id}', [BookController::class, 'update']);
     Route::delete('books/{id}', [BookController::class, 'destroy']);
-
-    Route::get('books/{book}/image', [ImageBookController::class, 'index']);
     Route::post('books/{book}/image', [ImageBookController::class, 'store']);
     Route::delete('books/{book}/image/{id}', [ImageBookController::class, 'destroy']);
 });
