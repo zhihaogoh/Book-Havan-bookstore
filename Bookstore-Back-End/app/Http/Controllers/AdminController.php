@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AdminRequest;
+use App\Http\Requests\LoginRequest;
 use App\Http\Resources\AdminResources;
 use App\Models\Admin;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
@@ -27,44 +29,44 @@ class AdminController extends Controller
 
     }
 
-    // public function Login(LoginRequest $request)
-    // {
-    //     $login=$request->validate([
-    //         'email' => 'required|email',
-    //         'password' => 'required',
-    //     ]);
+    public function Login(LoginRequest $request)
+    {
+        $login=$request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
 
 
-    //     if(!Auth::attempt($login)){
+        if(!Auth::attempt($login)){
 
-    //         return response()->json([
-    //             'message' => 'Invalid email or password',
-    //         ], 401);
-    //     }
-    //     $user = User::where('email', $request->email)->firstOrFail();
+            return response()->json([
+                'message' => 'Invalid email or password',
+            ], 401);
+        }
+        $admin = Admin::where('email', $request->email)->firstOrFail();
 
-    //     $token = $user->createToken('auth_token')->plainTextToken;
+        $token = $admin->createToken('auth_token')->plainTextToken;
 
-    //     $user->update([
-    //         'token' => $token,
-    //     ]);
+        $admin->update([
+            'token' => $token,
+        ]);
 
-    //     return response()->json([
-    //         'message' => 'User logged in successfully',
-    //         'access_token' => $token,
-    //         'token_type' => 'Bearer',
-    //     ]);
-    // }
+        return response()->json([
+            'message' => 'User logged in successfully',
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+        ]);
+    }
 
-    // public function getUser(Request $request)
-    // {
-    //     $user = $request->user();
+    public function getAdmin(Request $request)
+    {
+        $admin = $request->admin();
 
-    //     return response()->json([
-    //         'user' => new UserResource($user),
-    //         'token' => $request->bearerToken(),
-    //     ]);
-    // }
+        return response()->json([
+            'admin' => new AdminResources($admin),
+            'token' => $request->bearerToken(),
+        ]);
+    }
 
     // public function update(UpdateProfileRequest $request)
     // {

@@ -50,7 +50,10 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/orders', [OrderController::class, 'store']);
 });
 
-Route::post('admin',[AdminController::class,'Register']);
+Route::post('/admin',[AdminController::class,'Register']);
+Route::post('/admin_login',[AdminController::class, "Login"]);
+Route::get('/admin',[AdminController::class, "getAdmin"]);
+
 Route::get('orderall', [OrderController::class,'all']);
 Route::post('author', [AuthorController::class, 'store']);
 Route::put('author/{id}', [AuthorController::class, 'update']);
