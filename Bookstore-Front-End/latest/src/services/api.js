@@ -16,8 +16,6 @@ const getAuthHeaders = () => {
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
-
-
 // Get Sanctum CSRF Cookie
 export const getCsrfCookie = async () => {
   const response = await fetch(
@@ -53,7 +51,6 @@ const getXSRFToken = () => {
     )
     : null;
 };
-
 // GET API
 export const apiGet = async (endpoint) => {
   const response = await fetch(`${API_URL}${endpoint}`, {
@@ -72,8 +69,6 @@ export const apiGet = async (endpoint) => {
 
   return response.json();
 };
-
-
 // POST API
 export const apiPost = async (endpoint, data = {}) => {
   await getCsrfCookie();
@@ -110,7 +105,7 @@ export const apiPost = async (endpoint, data = {}) => {
 
   return result;
 };
-
+// update api
 export const apiPut = async (endpoint, data = {}) => {
   await getCsrfCookie();
 
@@ -146,7 +141,7 @@ export const apiPut = async (endpoint, data = {}) => {
 
   return result;
 };
-
+//delete api
 export const apiDelete = async (endpoint) => {
   await getCsrfCookie();
 
