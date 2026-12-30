@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AdminRequest;
 use App\Http\Requests\LoginRequest;
+use App\Http\Requests\UpdateAdminProfileRequest;
 use App\Http\Resources\AdminResources;
 use App\Models\Admin;
 use Illuminate\Http\Request;
@@ -73,16 +74,16 @@ class AdminController extends Controller
         ]);
     }
 
-    // public function update(UpdateProfileRequest $request)
-    // {
-    //     $profile = $request->user();
-    //     $validated = $request->validated();
-    //     $profile ->update($validated);
-    //     return response() -> json([
-    //         'message' => 'Profile updated successfully',
-    //         'user' => new UserResource($profile)
-    //     ],200);
-    // }
+    public function update(UpdateAdminProfileRequest $request)
+    {
+        $profile = $request->user();
+        $validated = $request->validated();
+        $profile ->update($validated);
+        return response() -> json([
+            'message' => 'Profile updated successfully',
+            'admin' => new AdminResources($profile)
+        ],200);
+    }
 
     // public function updatePassword(UpdatePasswordRequest $request){
     //     $user = $request->user();
