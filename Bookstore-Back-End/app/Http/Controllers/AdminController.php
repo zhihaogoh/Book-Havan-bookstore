@@ -15,27 +15,27 @@ use Laravel\Sanctum\TransientToken;
 
 class AdminController extends Controller
 {
-    public function index()  {
+    public function index()
+    {
         return Admin::all();
     }
 
     public function Register(AdminRequest $request)
     {
-         $validated=$request->validated();
+        $validated = $request->validated();
 
         $validated['admin_role'] = $validated['admin_role'] ?? 'admin';
-        $admin =Admin::create($validated);
+        $admin = Admin::create($validated);
 
         return response()->json([
             'message' => 'User registered successfully',
             'admin' => new AdminResources($admin),
         ], 201);
-
     }
 
     public function Login(LoginRequest $request)
     {
-        $login=$request->validate([
+        $login = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
@@ -79,25 +79,39 @@ class AdminController extends Controller
     {
         $profile = $request->user();
         $validated = $request->validated();
-        $profile ->update($validated);
-        return response() -> json([
+        $profile->update($validated);
+        return response()->json([
             'message' => 'Profile updated successfully',
             'admin' => new AdminResources($profile)
-        ],200);
+        ], 200);
     }
 
-    public function updatePassword(UpdateAdminPasswordRequest $request){
+    public function updatePassword(UpdateAdminPasswordRequest $request)
+    {
         $user = $request->user();
 
         $validated = $request->validated();
-        $user-> password = Hash::make($validated['new_password']);
+        $user->password = Hash::make($validated['new_password']);
         $user->save();
 
-        return response() -> json([
+        return response()->json([
             'message' => 'Edit password successfully'
-        ],200);
+        ], 200);
     }
 
+    public function destroy(string $id)
+    {
+        $admin = Admin::find($id);
+        if (!$admin) {
+            return response()->json([
+                'message' => 'Admin not found'
+            ], 404);
+        }
+        $admin->delete();
+        return response()->json([
+            'message' => 'Admin deleted successfully'
+        ], 200);
+    }
 
     public function Logout(Request $request)
     {

@@ -65,9 +65,11 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/admin', [AdminController::class, 'Register']);
     Route::get('/admin', [AdminController::class, 'getAdmin']);
     Route::get('/admins', [AdminController::class, 'index']);
+    Route::delete('/admin/{id}', [AdminController::class, 'destroy']);
     Route::post('/edit_admin', [AdminController::class, 'update']);
     Route::post('/edit_admin_password', [AdminController::class, "updatePassword"]);
     Route::post('/admin_logout', [AdminController::class, "Logout"]);
+
 
     Route::get('/orderall', [OrderController::class, 'all']);
     Route::put('/author/{id}', [AuthorController::class, 'update']);
