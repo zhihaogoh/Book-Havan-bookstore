@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AdminRequest;
 use App\Http\Requests\LoginRequest;
+use App\Http\Requests\UpdateAdminPasswordRequest;
 use App\Http\Requests\UpdateAdminProfileRequest;
 use App\Http\Resources\AdminResources;
 use App\Models\Admin;
@@ -85,17 +86,17 @@ class AdminController extends Controller
         ],200);
     }
 
-    // public function updatePassword(UpdatePasswordRequest $request){
-    //     $user = $request->user();
+    public function updatePassword(UpdateAdminPasswordRequest $request){
+        $user = $request->user();
 
-    //     $validated = $request->validated();
-    //     $user-> password = Hash::make($validated['new_password']);
-    //     $user->save();
+        $validated = $request->validated();
+        $user-> password = Hash::make($validated['new_password']);
+        $user->save();
 
-    //     return response() -> json([
-    //         'message' => 'Edit password successfully'
-    //     ],200);
-    // }
+        return response() -> json([
+            'message' => 'Edit password successfully'
+        ],200);
+    }
 
 
     public function Logout(Request $request)

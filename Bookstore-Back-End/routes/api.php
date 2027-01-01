@@ -66,24 +66,25 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'getAdmin']);
     Route::get('/admins', [AdminController::class, 'index']);
     Route::post('/edit_admin', [AdminController::class, 'update']);
+    Route::post('/edit_admin_password', [AdminController::class, "updatePassword"]);
     Route::post('/admin_logout', [AdminController::class, "Logout"]);
 
-    Route::get('orderall', [OrderController::class, 'all']);
-    Route::put('author/{id}', [AuthorController::class, 'update']);
-    Route::delete('author/{id}', [AuthorController::class, 'destroy']);
+    Route::get('/orderall', [OrderController::class, 'all']);
+    Route::put('/author/{id}', [AuthorController::class, 'update']);
+    Route::delete('/author/{id}', [AuthorController::class, 'destroy']);
 
-    Route::get('users', [userController::class, 'index']);
-    Route::get('addresses', [AddressController::class, 'admin_index']);
-    Route::get('categories', [CategoriesController::class, 'index']);
-    Route::get('categories/{id}', [CategoriesController::class, 'show']);
-    Route::post('categories', [CategoriesController::class, 'store']);
-    Route::put('categories/{id}', [CategoriesController::class, 'update']);
-    Route::delete('categories/{id}', [CategoriesController::class, 'destroy']);
+    Route::get('/users', [userController::class, 'index']);
+    Route::get('/addresses', [AddressController::class, 'admin_index']);
+    Route::get('/categories', [CategoriesController::class, 'index']);
+    Route::get('/categories/{id}', [CategoriesController::class, 'show']);
+    Route::post('/categories', [CategoriesController::class, 'store']);
+    Route::put('/categories/{id}', [CategoriesController::class, 'update']);
+    Route::delete('/categories/{id}', [CategoriesController::class, 'destroy']);
 
-    Route::get('books/search', [BookController::class, 'search']);
-    Route::post('books', [BookController::class, 'store']);
-    Route::put('books/{id}', [BookController::class, 'update']);
-    Route::delete('books/{id}', [BookController::class, 'destroy']);
-    Route::post('books/{book}/image', [ImageBookController::class, 'store']);
-    Route::delete('books/{book}/image/{id}', [ImageBookController::class, 'destroy']);
+    Route::get('/books/search', [BookController::class, 'search']);
+    Route::post('/books', [BookController::class, 'store']);
+    Route::put('/books/{id}', [BookController::class, 'update']);
+    Route::delete('/books/{id}', [BookController::class, 'destroy']);
+    Route::post('/books/{book}/image', [ImageBookController::class, 'store']);
+    Route::delete('/books/{book}/image/{id}', [ImageBookController::class, 'destroy']);
 });
