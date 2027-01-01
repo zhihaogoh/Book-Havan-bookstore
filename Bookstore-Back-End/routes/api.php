@@ -62,13 +62,19 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
 Route::post('/admin_login', [AdminController::class, "Login"]);
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
-    Route::post('/admin', [AdminController::class, 'Register']);
+    // Admin routes
     Route::get('/admin', [AdminController::class, 'getAdmin']);
-    Route::get('/admins', [AdminController::class, 'index']);
-    Route::delete('/admin/{id}', [AdminController::class, 'destroy']);
     Route::post('/edit_admin', [AdminController::class, 'update']);
     Route::post('/edit_admin_password', [AdminController::class, "updatePassword"]);
     Route::post('/admin_logout', [AdminController::class, "Logout"]);
+
+    // for super admin routes
+    Route::get('/admin/{id}', [AdminController::class, 'show']);
+    Route::post('/admin', [AdminController::class, 'Register']);
+    Route::get('/admins', [AdminController::class, 'index']);
+    Route::delete('/admin/{id}', [AdminController::class, 'destroy']);
+    Route::post('/admin/{id}', [AdminController::class, 'updateMemberAdmin']);
+
 
 
     Route::get('/orderall', [OrderController::class, 'all']);
@@ -77,7 +83,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     Route::get('/users', [userController::class, 'index']);
     Route::get('/addresses', [AddressController::class, 'admin_index']);
-    
+
 
     Route::get('/categories', [CategoriesController::class, 'index']);
     Route::get('/categories/{id}', [CategoriesController::class, 'show']);

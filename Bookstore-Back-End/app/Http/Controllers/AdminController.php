@@ -6,6 +6,7 @@ use App\Http\Requests\AdminRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\UpdateAdminPasswordRequest;
 use App\Http\Requests\UpdateAdminProfileRequest;
+use App\Http\Requests\UpdateMemberAdmin;
 use App\Http\Resources\AdminResources;
 use App\Models\Admin;
 use Illuminate\Http\Request;
@@ -18,6 +19,20 @@ class AdminController extends Controller
     public function index()
     {
         return Admin::all();
+    }
+
+    public function show(string $id)
+    {
+        $admin = Admin::find($id);
+        if (!$admin) {
+            return response()->json([
+                'message' => 'Admin not found'
+            ], 404);
+        }
+        return response()->json([
+            'message' => 'Admin found',
+            'admin' => $admin
+        ], 200);
     }
 
     public function Register(AdminRequest $request)
@@ -110,6 +125,24 @@ class AdminController extends Controller
         $admin->delete();
         return response()->json([
             'message' => 'Admin deleted successfully'
+        ], 200);
+    }
+
+        public function updateMemberAdmin(UpdateMemberAdmin $request, string $id)
+    {
+        $admin = Admin::find($id);
+        if (!$admin) {
+            return response()->json([
+                'message' => 'Admin not found',
+            ], 404);
+        }
+
+        $validated = $request->validated();
+
+        $admin->update($validated);
+        return response()->json([
+            'message' => 'Admin updated successfully',
+            'admin' => new AdminResources($admin)
         ], 200);
     }
 
