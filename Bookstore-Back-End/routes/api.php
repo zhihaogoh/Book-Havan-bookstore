@@ -77,6 +77,8 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     Route::get('/users', [userController::class, 'index']);
     Route::get('/addresses', [AddressController::class, 'admin_index']);
+    
+
     Route::get('/categories', [CategoriesController::class, 'index']);
     Route::get('/categories/{id}', [CategoriesController::class, 'show']);
     Route::post('/categories', [CategoriesController::class, 'store']);
