@@ -19,7 +19,8 @@ class Address extends Model
         'state',
         'postal_code',
         'country',
-        'status'
+        'status',
+        'remarks'
     ];
 
     public function user(): BelongsTo

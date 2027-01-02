@@ -25,6 +25,8 @@ return new class extends Migration
             $table->string('phone_number')->nullable();
             $table->set('gender', ['male', 'female', 'other'])->nullable();
             $table->date('date_of_birth')->nullable();
+            $table->string('company_name')->nullable();
+            $table->string('tax_id')->nullable();
             $table->timestamps();
         });
 

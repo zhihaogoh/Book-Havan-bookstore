@@ -30,7 +30,8 @@ class User extends Authenticatable
         'phone_number',
         'gender',
         'date_of_birth',
-
+        'company_name',
+        'tax_id'
     ];
 
     /**

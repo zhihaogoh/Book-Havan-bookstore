@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Address;
+use App\Models\Admin;
 use App\Models\Author;
 use App\Models\Books;
 
@@ -25,15 +26,6 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        $testUser = User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            [
-                'first_name' => 'Test',
-                'last_name' => 'User',
-                'password' => 'password',
-                'email' => 'test@example.com',
-            ],
-        );
         $users = [
             [
                 'first_name' => 'ABC',
@@ -69,18 +61,6 @@ class DatabaseSeeder extends Seeder
 
         $addresses = [
             [
-                'user_id' => $testUser->id,
-                'recipient_name' => 'John Doe',
-                'recipent_phone' => '1234567890',
-                'address_1' => '123 Main St',
-                'address_2' => 'Apt 4B',
-                'city' => 'New York',
-                'state' => 'NY',
-                'postal_code' => '10001',
-                'country' => 'USA',
-                'status' => 1
-            ],
-            [
                 'user_id' => $seededUsers['Abc@gmail.com']->id,
                 'recipient_name' => 'Jane Smith',
                 'recipent_phone' => '0987654321',
@@ -94,7 +74,7 @@ class DatabaseSeeder extends Seeder
             ]
         ];
 
-        foreach ($addresses as $address){
+        foreach ($addresses as $address) {
             Address::firstOrCreate($address);
         }
 
@@ -220,7 +200,7 @@ class DatabaseSeeder extends Seeder
                 'book_quantity' => 10,
                 'book_isbn' => '9780062457714',
                 'categories_id' => 3,
-                                'discount_percentage' => 10,
+                'discount_percentage' => 10,
                 'stock_on_hand' => 10,
                 'stock_reserved' => 0,
                 'status' => 1
@@ -448,8 +428,8 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'book_id' => 2,
-                    'path' => 'images/psychology_of_money.jpg',
-                    'sort_order' => 1
+                'path' => 'images/psychology_of_money.jpg',
+                'sort_order' => 1
             ],
             [
                 'book_id' => 3,
@@ -468,8 +448,32 @@ class DatabaseSeeder extends Seeder
             ]
         ];
 
-        foreach ($booksImages as $bookImage){
+        foreach ($booksImages as $bookImage) {
             Books_image::updateOrCreate(['path' => $bookImage['path']], $bookImage);
+        }
+        $admins = [
+            [
+                'first_name' => 'Goh',
+                'last_name' => 'Zhihao',
+                'email' => 'zhihaogoh719@gmail.com',
+                'password' => 'unDa2i,y',
+                'status' => '0',
+                'admin_role' => 'super_admin',
+                'phone_number' => '01110841073'
+            ],
+            [
+                'first_name' => 'Def',
+                'last_name' => 'def',
+                'email' => 'Def@gmail.com',
+                'password' => 'Def@12345',
+                'status' => '0',
+                'admin_role' => 'admin',
+                'phone_number' => '01110841072'
+            ]
+        ];
+
+        foreach ($admins as $admin) {
+            Admin::updateOrCreate(['email' => $admin['email']], $admin);
         }
     }
 }
