@@ -75,14 +75,16 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::delete('/admin/{id}', [AdminController::class, 'destroy']);
     Route::post('/admin/{id}', [AdminController::class, 'updateMemberAdmin']);
 
-
+    //for user section
+    Route::get('/users', [userController::class, 'index']);
+    Route::get('/users/{id}', [userController::class, 'show']);
+    Route::get('/addresses', [AddressController::class, 'admin_index']);
 
     Route::get('/orderall', [OrderController::class, 'all']);
     Route::put('/author/{id}', [AuthorController::class, 'update']);
     Route::delete('/author/{id}', [AuthorController::class, 'destroy']);
 
-    Route::get('/users', [userController::class, 'index']);
-    Route::get('/addresses', [AddressController::class, 'admin_index']);
+
 
 
     Route::get('/categories', [CategoriesController::class, 'index']);

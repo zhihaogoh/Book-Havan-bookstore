@@ -15,10 +15,7 @@ use Laravel\Sanctum\TransientToken;
 
 class userController extends Controller
 {
-    public function index()  {
-        return User::all();
-    }
-
+    //mode user
     public function Register(StoreUserRequest $request)
     {
          $validated=$request->validated();
@@ -118,6 +115,27 @@ class userController extends Controller
 
         return response()->json([
             'message' => 'User logged out successfully',
+        ]);
+    }
+
+
+    //admin mode
+    public function index()  {
+        return User::all();
+    }
+
+
+    public function show(string $id)
+    {
+        $user = User::find($id);
+        if (!$user) {
+            return response()->json([
+                'message' => 'User not found'
+            ], 404);
+        }
+        return response()->json([
+            'message' => 'User retrieved successfully',
+            'user' => new UserResource($user)
         ]);
     }
 }

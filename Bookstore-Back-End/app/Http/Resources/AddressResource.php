@@ -21,6 +21,7 @@ class AddressResource extends JsonResource
             'postal_code' => $this->postal_code,
             'country' => $this->country,
             'status' => (bool) $this->status,
+            'remark' => $this->remark
         ];
     }
 }
